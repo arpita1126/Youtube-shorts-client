@@ -15,7 +15,7 @@ class APIClient {
       dataSaver: options.dataSaver.toString(),
     })
 
-    const url = `${this.baseURL}/api/feed?${params}`
+    const url = `${this.baseURL}/feed?${params}`
 
     const response = await fetch(url, {
       headers: { "Accept-Encoding": "gzip" },
@@ -30,7 +30,7 @@ class APIClient {
 
   // Get network profile (bandwidth, recommended mode)
   async getNetworkProfile(): Promise<NetworkProfile> {
-    const url = `${this.baseURL}/api/network-profile`
+    const url = `${this.baseURL}/network-profile`
     const response = await fetch(url)
 
     if (!response.ok) {
@@ -43,7 +43,7 @@ class APIClient {
   // Log user events (playback, mode switches, offline usage)
   async logEvent(event: Omit<LogEvent, "timestamp">): Promise<{ success: boolean }> {
     try {
-      const url = `${this.baseURL}/api/events/log`
+      const url = `${this.baseURL}/events/log`
       const response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -59,7 +59,7 @@ class APIClient {
 
   // Get analytics (for debugging/dashboard)
   async getAnalytics(): Promise<{ events: LogEvent[]; count: number }> {
-    const url = `${this.baseURL}/api/events/log`
+    const url = `${this.baseURL}/events/log`
     const response = await fetch(url)
 
     if (!response.ok) {
